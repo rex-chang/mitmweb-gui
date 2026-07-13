@@ -34,15 +34,15 @@ export default function OptionMenu() {
                 <div className="menu-group">
                     <div className="menu-content">
                         <OptionsToggle name="anticache">
-                            {t("options.stripCache")} {" "}
+                            {t("options.stripCache")}{" "}
                             <DocsLink resource="overview/features/#anticache" />
                         </OptionsToggle>
                         <OptionsToggle name="showhost">
-                            {t("options.useHostHeader")} {" "}
+                            {t("options.useHostHeader")}{" "}
                             <DocsLink resource="concepts/options/#showhost" />
                         </OptionsToggle>
                         <OptionsToggle name="ssl_insecure">
-                            {t("options.sslInsecure")} {" "}
+                            {t("options.sslInsecure")}{" "}
                             <DocsLink resource="concepts/options/#ssl_insecure" />
                         </OptionsToggle>
                     </div>

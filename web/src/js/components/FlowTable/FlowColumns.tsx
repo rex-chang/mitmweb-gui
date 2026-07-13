@@ -27,7 +27,7 @@ type FlowColumnProps = {
 interface FlowColumn {
     (props: FlowColumnProps): JSX.Element;
 
-    headerName: string; // Shown in the UI
+    headerName: string; // i18n key shown in the UI
 }
 
 export const tls: FlowColumn = ({ flow }) => {
@@ -79,17 +79,17 @@ export const path: FlowColumn = ({ flow }) => {
         </td>
     );
 };
-path.headerName = "Path";
+path.headerName = "flowTable.path";
 
 export const method: FlowColumn = ({ flow }) => (
     <td className="col-method">{getMethod(flow)}</td>
 );
-method.headerName = "Method";
+method.headerName = "flowTable.method";
 
 export const version: FlowColumn = ({ flow }) => (
     <td className="col-http-version">{getVersion(flow)}</td>
 );
-version.headerName = "Version";
+version.headerName = "flowTable.version";
 
 export const status: FlowColumn = ({ flow }) => {
     let color = "darkred";
@@ -127,12 +127,12 @@ export const status: FlowColumn = ({ flow }) => {
         </td>
     );
 };
-status.headerName = "Status";
+status.headerName = "flowTable.status";
 
 export const size: FlowColumn = ({ flow }) => {
     return <td className="col-size">{formatSize(getTotalSize(flow))}</td>;
 };
-size.headerName = "Size";
+size.headerName = "flowTable.size";
 
 export const time: FlowColumn = ({ flow }) => {
     const start = startTime(flow);
@@ -143,7 +143,7 @@ export const time: FlowColumn = ({ flow }) => {
         </td>
     );
 };
-time.headerName = "Time";
+time.headerName = "flowTable.time";
 
 export const timestamp: FlowColumn = ({ flow }) => {
     const start = startTime(flow);
@@ -153,7 +153,7 @@ export const timestamp: FlowColumn = ({ flow }) => {
         </td>
     );
 };
-timestamp.headerName = "Start time";
+timestamp.headerName = "flowTable.startTime";
 
 export const quickactions: FlowColumn = ({ flow }) => {
     const dispatch = useAppDispatch();
@@ -193,7 +193,7 @@ export const comment: FlowColumn = ({ flow }) => {
     const text = flow.comment;
     return <td className="col-comment">{text}</td>;
 };
-comment.headerName = "Comment";
+comment.headerName = "flowTable.comment";
 
 const FlowColumns: { [key in keyof typeof sortFunctions]: FlowColumn } = {
     // parsed by web/gen/web_columns

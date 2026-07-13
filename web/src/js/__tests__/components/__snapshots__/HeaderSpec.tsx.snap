@@ -632,6 +632,21 @@ exports[`Header 2`] = `
                 Display Command Bar
               </label>
             </div>
+            <label>
+              Language
+              <select>
+                <option
+                  value="en-US"
+                >
+                  English (US)
+                </option>
+                <option
+                  value="zh-CN"
+                >
+                  简体中文
+                </option>
+              </select>
+            </label>
           </div>
           <div
             class="menu-legend"
@@ -1061,6 +1076,21 @@ exports[`Header 3`] = `
                 Display Command Bar
               </label>
             </div>
+            <label>
+              Language
+              <select>
+                <option
+                  value="en-US"
+                >
+                  English (US)
+                </option>
+                <option
+                  value="zh-CN"
+                >
+                  简体中文
+                </option>
+              </select>
+            </label>
           </div>
           <div
             class="menu-legend"

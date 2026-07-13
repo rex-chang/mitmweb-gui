@@ -1,6 +1,8 @@
-export type MessageValue = string | MessageTree;
+export interface MessageTree {
+    readonly [key: string]: string | MessageTree;
+}
 
-export type MessageTree = Readonly<Record<string, MessageValue>>;
+export type MessageValue = string | MessageTree;
 
 type ResourceSchema<T> = {
     readonly [K in keyof T]: T[K] extends string ? string : ResourceSchema<T[K]>;
@@ -63,6 +65,16 @@ export const enUS = {
         crashed: "mitmproxy has crashed.",
         report: "Please lodge a bug report at",
     },
+    flowTable: {
+        comment: "Comment",
+        method: "Method",
+        path: "Path",
+        size: "Size",
+        startTime: "Start time",
+        status: "Status",
+        time: "Time",
+        version: "Version",
+    },
 } as const satisfies MessageTree;
 
 export const zhCN = {
@@ -121,5 +133,15 @@ export const zhCN = {
     error: {
         crashed: "mitmproxy 已崩溃。",
         report: "请在以下地址提交错误报告：",
+    },
+    flowTable: {
+        comment: "备注",
+        method: "方法",
+        path: "路径",
+        size: "大小",
+        startTime: "开始时间",
+        status: "状态",
+        time: "耗时",
+        version: "版本",
     },
 } as const satisfies ResourceSchema<typeof enUS>;

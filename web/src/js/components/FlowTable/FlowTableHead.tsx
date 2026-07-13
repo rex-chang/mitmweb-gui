@@ -6,8 +6,10 @@ import Icon from "../common/Icon";
 import { setSort } from "../../ducks/flows";
 import { useAppDispatch, useAppSelector } from "../../ducks";
 import { isValidColumnName } from "../../flow/utils";
+import { useTranslation } from "../../i18n";
 
 export default React.memo(function FlowTableHead() {
+    const { t } = useTranslation();
     const dispatch = useAppDispatch();
     const sortDesc = useAppSelector((state) => state.flows.sort.desc);
     const sortColumn = useAppSelector((state) => state.flows.sort.column);
@@ -43,7 +45,9 @@ export default React.memo(function FlowTableHead() {
                     }
                 >
                     <span className="th-content">
-                        {FlowColumns[colName].headerName}
+                        {FlowColumns[colName].headerName
+                            ? t(FlowColumns[colName].headerName)
+                            : ""}
                     </span>
                     {sortColumn === colName && (
                         <Icon
