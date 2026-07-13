@@ -9,24 +9,26 @@ import Socks from "./Modes/Socks";
 import Upstream from "./Modes/Upstream";
 import Dns from "./Modes/Dns";
 import MissingMode from "./Modes/MissingMode";
+import { useTranslation } from "../i18n";
 
 export default function Modes() {
+    const { t } = useTranslation();
     const { platform, localModeUnavailable } = useAppSelector(
         (state) => state.backendState,
     );
 
     return (
         <div className="modes">
-            <h2>Intercept Traffic</h2>
-            <p>Configure how you want to intercept traffic with mitmproxy.</p>
+            <h2>{t("capture.interceptTraffic")}</h2>
+            <p>{t("capture.description")}</p>
 
             <div className="modes-category green-left-border">
-                <h3>Recommended</h3>
+                <h3>{t("capture.recommended")}</h3>
                 <div className="modes-container">
                     <Regular />
                     {localModeUnavailable !== null ? (
                         <MissingMode
-                            title="Local Redirect Mode"
+                            title={t("capture.localRedirect")}
                             description={localModeUnavailable}
                         />
                     ) : (
@@ -37,7 +39,7 @@ export default function Modes() {
                 </div>
             </div>
             <div className="modes-category gray-left-border">
-                <h3>Advanced</h3>
+                <h3>{t("capture.advanced")}</h3>
                 <div className="modes-container">
                     <Socks />
                     <Upstream />
@@ -46,8 +48,8 @@ export default function Modes() {
                         <Transparent />
                     ) : (
                         <MissingMode
-                            title="Transparent Proxy"
-                            description="This mode is only supported on Linux and MacOS."
+                            title={t("capture.transparentProxy")}
+                            description={t("capture.transparentUnsupported")}
                         />
                     )}
                 </div>

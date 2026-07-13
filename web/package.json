@@ -3,6 +3,7 @@
     "private": true,
     "scripts": {
         "test": "eslint . && tsc --noEmit && jest --coverage",
+        "test:i18n": "jest --runInBand src/js/i18n/__tests__/i18nSpec.tsx",
         "start": "vite",
         "prettier": "prettier --write .",
         "eslint": "eslint --fix .",

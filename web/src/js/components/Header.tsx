@@ -10,6 +10,7 @@ import OptionMenu from "./Header/OptionMenu";
 import FlowMenu from "./Header/FlowMenu";
 import type { Menu } from "./ProxyApp";
 import { Tab, setCurrent } from "../ducks/ui/tabs";
+import { useTranslation } from "../i18n";
 
 const tabs: { [key in Tab]: Menu } = {
     [Tab.Capture]: CaptureMenu,
@@ -18,7 +19,15 @@ const tabs: { [key in Tab]: Menu } = {
     [Tab.Flow]: FlowMenu,
 };
 
+const tabTranslationKeys: { [key in Tab]: string } = {
+    [Tab.Capture]: "navigation.capture",
+    [Tab.FlowList]: "navigation.flowList",
+    [Tab.Options]: "navigation.options",
+    [Tab.Flow]: "navigation.flow",
+};
+
 export default function Header() {
+    const { t } = useTranslation();
     const dispatch = useAppDispatch();
     const currentTab = useAppSelector((state) => state.ui.tabs.current);
     const selectedFlows = useAppSelector((state) => state.flows.selected);
@@ -63,7 +72,7 @@ export default function Header() {
                         className={classnames({ active: tab === currentTab })}
                         onClick={(e) => handleClick(tab, e)}
                     >
-                        {tabs[tab].title}
+                        {t(tabTranslationKeys[tab])}
                     </a>
                 ))}
                 <HideInStatic>

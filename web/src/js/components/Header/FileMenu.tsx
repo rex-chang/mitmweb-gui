@@ -6,8 +6,10 @@ import * as flowsActions from "../../ducks/flows";
 import HideInStatic from "../common/HideInStatic";
 import { useAppDispatch, useAppSelector } from "../../ducks";
 import { FilterName } from "../../ducks/ui/filter";
+import { useTranslation } from "../../i18n";
 
 export default React.memo(function FileMenu() {
+    const { t } = useTranslation();
     const dispatch = useAppDispatch();
     const filter = useAppSelector(
         (state) => state.ui.filter[FilterName.Search],
@@ -15,13 +17,13 @@ export default React.memo(function FileMenu() {
     return (
         <Dropdown
             className="pull-left special"
-            text="File"
+            text={t("navigation.file")}
             options={{ placement: "bottom-start" }}
         >
             <li>
                 <FileChooser
                     icon="openFolder"
-                    text="&nbsp;Open..."
+                    text={` ${t("file.open")}`}
                     onClick={
                         // stop event propagation: we must keep the input in DOM for upload to work.
                         (e) => e.stopPropagation()
@@ -34,29 +36,29 @@ export default React.memo(function FileMenu() {
             </li>
             <MenuItem onClick={() => location.replace("/flows/dump")}>
                 <Icon name="save" />
-                &nbsp;Save
+                {` ${t("common.save")}`}
             </MenuItem>
             <MenuItem
                 onClick={() => location.replace("/flows/dump?filter=" + filter)}
             >
                 <Icon name="save" />
-                &nbsp;Save filtered
+                {` ${t("file.saveFiltered")}`}
             </MenuItem>
             <MenuItem
                 onClick={() =>
-                    confirm("Delete all flows?") &&
+                    confirm(t("file.clearConfirm")) &&
                     dispatch(flowsActions.clear())
                 }
             >
                 <Icon name="delete" />
-                &nbsp;Clear All
+                {` ${t("file.clearAll")}`}
             </MenuItem>
             <HideInStatic>
                 <Divider />
                 <li>
                     <a href="http://mitm.it/" target="_blank" rel="noreferrer">
                         <Icon name="external" />
-                        &nbsp;Install Certificates
+                        {` ${t("file.installCertificates")}`}
                     </a>
                 </li>
             </HideInStatic>

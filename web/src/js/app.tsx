@@ -8,6 +8,7 @@ import useUrlState from "./urlState";
 import WebSocketBackend from "./backends/websocket";
 import StaticBackend from "./backends/static";
 import { store } from "./ducks";
+import { I18nProvider } from "./i18n";
 
 // Extend the Window interface to avoid TS errors
 declare global {
@@ -35,7 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const root = createRoot(container!);
     root.render(
         <Provider store={store}>
-            <ProxyApp />
+            <I18nProvider>
+                <ProxyApp />
+            </I18nProvider>
         </Provider>,
     );
 });
